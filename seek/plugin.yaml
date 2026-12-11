@@ -1,5 +1,5 @@
 name: seek
-version: 0.3.0
+version: 0.3.1
 description: "web_search fallback chain over up to nine search services; moves on when a stage fails or its quota is used up"
 author: "Pressimize and Claude (Anthropic)"
 license: MIT

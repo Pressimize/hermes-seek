@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 – 2026-12-11
+
+An empty 2xx reply gets its own error text. No change to the chain, the services or their order.
+
+**Changed behaviour**
+
+- A 2xx reply with an empty body (or only ASCII white space) becomes `<Provider>: empty reply` with the log code `empty_reply` instead of `malformed reply` (A4, D23). The chain moves on as before.
+
+**Docs:** design (K4, A4, L1, D23).
+
 ## 0.3.0 – 2026-10-30
 
 The plugin is now called Seek; the repository moved to `Pressimize/hermes-seek` (the old address redirects). No change to the chain, the services or their order.

@@ -290,6 +290,13 @@ def test_timeout_and_transport_error(fn, name):
     assert call(fn, down, "q", 5, "k") == {"error": f"{name}: ConnectError", "code": "ConnectError", "status": None}
 
 
+@pytest.mark.parametrize(("fn", "name"), ALL)
+@pytest.mark.parametrize("body", [b"", b"  \n"])
+def test_2xx_without_body_is_an_empty_reply(fn, name, body):  # A4, D23
+    out = call(fn, lambda request: httpx.Response(200, content=body), "q", 5, "k")
+    assert out == {"error": f"{name}: empty reply", "code": "empty_reply", "status": None}
+
+
 @pytest.mark.parametrize(("fn", "name"), [e for e in ALL if e[1] != "Brave"])  # Brave: test_brave_unexpected_reply
 @pytest.mark.parametrize(
     "response",

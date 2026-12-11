@@ -2,7 +2,7 @@
 # $HERMES_HOME/plugins/ without this file (design I3: no pyproject.toml inside the plugin directory).
 [project]
 name = "hermes-seek"
-version = "0.3.0"
+version = "0.3.1"
 description = "Hermes Agent plugin: web_search fallback chain over up to nine search services"
 requires-python = ">=3.11"
 license = "MIT"

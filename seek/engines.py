@@ -94,6 +94,8 @@ def _send(provider: str, key: str, send: Callable[[], httpx.Response]) -> tuple[
         if not 200 <= response.status_code < 300:
             status = response.status_code
             return None, _error(provider, f"HTTP {status} {_detail(response)}", f"http_{status}", key, status)
+        if not response.content.strip():  # A4, D23: a 2xx without a body is no malformed reply
+            return None, _error(provider, "empty reply", "empty_reply", key)
         data = response.json()
     except httpx.TimeoutException:
         return None, _error(provider, "timeout", "timeout", key)
